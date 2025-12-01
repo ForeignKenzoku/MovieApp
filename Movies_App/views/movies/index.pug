@@ -1,0 +1,20 @@
+extends ../layouts/main
+
+block content
+  h1.page-title Movies
+  if currentUser
+    a.nav-button(href="/movies/add") Add New Movie
+  if movies && movies.length
+    .movies-grid
+      each m in movies
+        .movie-card
+          a.movie-title(href=`/movies/${m._id}`) #{m.name}
+          p.movie-year (#{m.year})
+          p.movie-original-creator 
+            span.movie-posted-by-label By: 
+            | #{m.creator}
+          p.movie-poster 
+            span.movie-posted-by-label Posted by: 
+            | #{m.createdBy && m.createdBy.username || 'Unknown'}
+  else
+    p.empty-state No movies yet. Be the first to add one!

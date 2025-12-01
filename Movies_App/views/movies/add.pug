@@ -1,0 +1,36 @@
+extends ../layouts/main
+
+block content
+  h1.page-title Add Movie
+  if errors
+    .error-list
+      ul
+        each e in errors
+          li #{e}
+  .form-container
+    form(method="post", action="/movies/add")
+      .form-group
+        label(for="name") Movie Title *
+        input(type="text", name="name", id="name", value=form && form.name || '', required)
+      
+      .form-group
+        label(for="creator") Created By *
+        input(type="text", name="creator", id="creator", value=form && form.creator || '', placeholder="Director, Studio, or Original Creator", required)
+      
+      .form-group
+        label(for="description") Description *
+        textarea(name="description", id="description", required)= form && form.description || ''
+      
+      .form-group
+        label(for="year") Release Year *
+        input(type="number", name="year", id="year", value=form && form.year || '', required)
+      
+      .form-group
+        label(for="genres") Genres (comma separated)
+        input(type="text", name="genres", id="genres", value=form && form.genres || '', placeholder="Action, Comedy, Drama")
+      
+      .form-group
+        label(for="rating") Rating (0-10, optional)
+        input(type="number", name="rating", id="rating", step="0.1", min="0", max="10", value=form && form.rating || '')
+      
+      button.submit-button(type="submit") Create Movie

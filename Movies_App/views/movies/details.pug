@@ -1,0 +1,39 @@
+extends ../layouts/main
+
+block content
+  .movie-details-container
+    h1.movie-details-title= movie.name
+    
+    p.movie-description= movie.description
+    
+    .detail-grid
+      .detail-row
+        span.detail-label Year:
+        span.detail-value= movie.year
+      
+      .detail-row
+        span.detail-label Created By:
+        span.detail-value.creator-value= movie.creator
+      
+      if movie.genres && movie.genres.length
+        .detail-row
+          span.detail-label Genres:
+          .detail-value
+            .genres-value
+              each genre in movie.genres
+                span.genre-tag= genre
+      
+      if movie.rating !== undefined
+        .detail-row
+          span.detail-label Rating:
+          span.detail-value.rating-value #{movie.rating} / 10
+      
+      .detail-row
+        span.detail-label Posted by:
+        span.detail-value.creator-value= movie.createdBy && movie.createdBy.username || 'Unknown'
+
+    if currentUser && String(movie.createdBy && movie.createdBy._id) === String(currentUser._id)
+      .movie-actions
+        a.movie-edit-button(href=`/movies/${movie._id}/edit`) Edit
+        form(method="post", action=`/movies/${movie._id}/delete`, onsubmit="return confirm('Delete this movie?');")
+          button.movie-delete-button(type="submit") Delete

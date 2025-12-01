@@ -1,0 +1,23 @@
+doctype html
+html
+  head
+    meta(charset="utf-8")
+    title= title || 'Movies App'
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    header
+      .container
+        nav
+          .nav-left
+            a.nav-brand(href="/movies") Movie App
+          .nav-right
+            if !currentUser
+              a.nav-button(href="/register") Register
+              a.nav-button(href="/login") Login
+            else
+              .user-info
+                span Logged in as #{currentUser.username}
+                a.nav-button(href="/logout") Logout
+    main
+      .container
+        block content

@@ -1,0 +1,37 @@
+extends ../layouts/main
+
+block content
+  h1.page-title Edit #{movie.name}
+  if errors
+    .error-list
+      ul
+        each e in errors
+          li #{e}
+  .form-container
+    form(method="post", action=`/movies/${movie._id}/edit`)
+      .form-group
+        label(for="name") Movie Title *
+        input(type="text", name="name", id="name", value=movie.name, required)
+      
+      .form-group
+        label(for="creator") Created By *
+        input(type="text", name="creator", id="creator", value=movie.creator, placeholder="Director, Studio, or Original Creator", required)
+      
+      .form-group
+        label(for="description") Description *
+        textarea(name="description", id="description", required)= movie.description
+      
+      .form-group
+        label(for="year") Release Year *
+        input(type="number", name="year", id="year", value=movie.year, required)
+      
+      .form-group
+        label(for="genres") Genres (comma separated)
+        - const genresValue = Array.isArray(movie.genres) ? movie.genres.join(', ') : (movie.genres || '')
+        input(type="text", name="genres", id="genres", value=genresValue, placeholder="Action, Comedy, Drama")
+      
+      .form-group
+        label(for="rating") Rating (0-10, optional)
+        input(type="number", name="rating", id="rating", step="0.1", min="0", max="10", value=movie.rating !== undefined ? movie.rating : '')
+      
+      button.submit-button(type="submit") Save Changes

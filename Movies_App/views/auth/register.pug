@@ -1,0 +1,16 @@
+extends ../layouts/main
+
+block content
+  h1 Register
+  if errors
+    ul
+      each e in errors
+        li #{e}
+  form(method="post", action="/register")
+    label(for="username") Username
+    input(type="text", name="username", id="username", value=form && form.username || '')
+    label(for="email") Email
+    input(type="email", name="email", id="email", value=form && form.email || '')
+    label(for="password") Password
+    input(type="password", name="password", id="password")
+    button(type="submit") Register

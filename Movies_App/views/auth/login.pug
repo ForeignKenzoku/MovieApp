@@ -1,0 +1,14 @@
+extends ../layouts/main
+
+block content
+  h1 Login
+  if errors
+    ul
+      each e in errors
+        li #{e}
+  form(method="post", action="/login")
+    label(for="email") Email
+    input(type="email", name="email", id="email", value=form && form.email || '')
+    label(for="password") Password
+    input(type="password", name="password", id="password")
+    button(type="submit") Login
